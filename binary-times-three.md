@@ -1,6 +1,12 @@
 # Binary digit parity under multiplication by 3
 
-Research note, 8 December 2026
+Research note, 8 December 2026. Revised 11 December 2026.
+
+**Current working paper.** [Read the five-page paper](binary-times-three.pdf) · [LaTeX source](binary-times-three.tex) · [Run the exact verifier](verify_binary_three.py).
+
+The paper realizes the sharp constant as the maximum of a continuous normalized curve. Every maximizing mantissa avoids `11` and `000` in binary. For the spectral slope $\alpha=\pi^{-1}\arccos(1/(2\sqrt2))$, its first $N$ binary digits contain $N\alpha+O(1)$ ones and differ from a mechanical word of slope $\alpha$ in at most $O(\log(2N))$ positions. In particular, all maximizing mantissas are irrational. A 3,000-level exact search certifies 2,992 common initial digits. Exact rotation coding at every position and uniqueness remain open.
+
+The sections below retain the original dyadic calculations and the short certificate for the sharp constant.
 
 Let $s_2(n)$ count the ones in the binary expansion of $n$, put
 $t(n)=(-1)^{s_2(n)}$, and define

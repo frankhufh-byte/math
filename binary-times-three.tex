@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.06in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\bits}[1]{\texttt{#1}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pr}[2]{\re(\overline{#1}\,#2)}
+\pagestyle{plain}
+\title{Extremal binary expansions for the parity correlation\texorpdfstring{\\}{ } of \texorpdfstring{$n$ and $3n$}{n and 3n}}
+\author{}
+\date{Working paper \enspace$\cdot$\enspace 11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $D(X)=\sum_{0\le n<X}(-1)^{s_2(n)+s_2(3n)}$, where $s_2$ is the binary digit sum. We realize the sharp constant $C_*=\limsup |D(X)|/\sqrt X$ as a maximum on a continuous plane curve and enclose it in an interval of width $1.9\cdot10^{-17}$. Every maximizing mantissa has gaps of two or three between its binary ones. Among its first $N$ digits, only $O(\log N)$ can differ from a mechanical word of slope $\alpha=\pi^{-1}\arccos(1/(2\sqrt2))$. Its number of ones is $N\alpha+O(1)$. The proof combines a finite convex-hull certificate with a sign-variation argument. The first 2,992 digits satisfy a single rotation formula. Exact coding at every position remains open.
+\end{abstract}
+
+\section{A correlation and its extremal points}
+Let $t(n)=(-1)^{s_2(n)}$ for $n\ge0$. For an integer $X\ge1$, the correlation $D(X)=\sum_{n<X}t(n)t(3n)$ counts agreements of the two digit parities minus disagreements. Schmid studied joint digit sums of integer multiples \cite{schmid}. The scale decomposition below belongs to the setting of summatory functions of regular sequences \cite{hk}. Our question concerns the binary expansions of the points that attain the upper envelope of this particular correlation.
+
+Write $\lambda=(1-i\sqrt7)/2=\sqrt2\,e^{-i\theta}$ and $\alpha=\theta/\pi$. Section~\ref{sec:curve} defines a continuous function $Z$ on $[1,2]$ such that $C_*=\max_{1\le x\le2}|Z(x)|/\sqrt x$. We call a maximizer an \emph{extremal mantissa}. Write $x=(d_0.d_1d_2\ldots)_2$, counting its leading $d_0=1$ as a digit. A mechanical word of slope $\alpha$ and intercept $\beta$ has digits
+\[
+ m_n=\lfloor(n+1)\alpha+\beta\rfloor-\lfloor n\alpha+\beta\rfloor\quad(n\ge0).
+\]
+For irrational $\alpha$ this is a Sturmian word \cite[Ch.~2]{lothaire}.
+
+\begin{theorem}\label{th:main}
+Every extremal mantissa lies in $[1,2)$ and has the following properties.
+\begin{enumerate}
+\item Its digits contain neither \bits{11} nor \bits{000}. Successive ones have positions differing by two or three.
+\item For some intercept $\beta$, the first $N$ digits differ from the corresponding mechanical word in $O(\log(2N))$ positions. The number of ones in these digits is $N\alpha+O(1)$. In particular, the mantissa is irrational.
+\end{enumerate}
+The intercept may depend on the maximizer. The theorem makes no uniqueness or algebraicity claim about $C_*$.
+\end{theorem}
+
+\section{The curve and the sharp constant}\label{sec:curve}
+Set $F(n)_j=t(n)t(3n+j)$, $0\le j\le2$, and $P(b)=\sum_{n<b}F(n)$. The identities for $t(2n)$ and $t(2n+1)$ give, for $F(n)=(u,v,w)$,
+\[
+ F(2n)=T_0F(n)=(u,-u,v),\qquad F(2n+1)=T_1F(n)=(v,-w,w).
+\]
+Here and below matrices act on columns. Put $M=T_0+T_1$, and for any vector $P=(u,v,w)$ define
+\[
+ a=(u+w)/2,\qquad c(P)=(u-w)/2,\qquad z(P)=a+i(a+2v)/\sqrt7.
+\]
+Direct substitution gives $z(MP)=\lambda z(P)$, $c(MP)=c(P)$ and
+\begin{equation}\label{eq:digit}
+ P(2b+d)=MP(b)+dF(2b)\qquad (d=0,1).
+\end{equation}
+Each digit changes $c$ by at most one, so $D(b)=\re z(P(b))+O(\log(2b))$. Also $|z(F(2b))|\le\sqrt{8/7}$. Unfolding \eqref{eq:digit} gives $D(b)=O(\sqrt b)$. The angle $\theta/\pi$ is irrational: otherwise $2\cos\theta$ is an algebraic integer, yet its square is $1/2$. Irrational rotation along $b2^h$ now gives
+\begin{equation}\label{eq:sup}
+ R(b):=|z(P(b))|/\sqrt b=\limsup_{h\to\infty}|D(b2^h)|/\sqrt{b2^h},\qquad C_*=\sup_{b\ge1}R(b).
+\end{equation}
+The reverse bound in the last equality follows from the estimate for $c(P(b))$. For comparison, the initial vectors $P(1)=(1,-1,-1)$ and $P(5)=(-1,3,-1)$ give the exact formulas
+\begin{align*}
+ D(2^h)&=1-(2/\sqrt7)2^{h/2}\sin(h\theta),\\
+ D(5\cdot2^h)&=2^{h/2}\bigl(-\cos(h\theta)+(5/\sqrt7)\sin(h\theta)\bigr).
+\end{align*}
+Thus $R(1)=2/\sqrt7$ and $R(5)=\sqrt{32/35}$.
+
+For $b_h=\lfloor 2^h x\rfloor$, put $Z_h(x)=\lambda^{-h}z(P(b_h))$. Successive refinements in \eqref{eq:digit} form a geometric series and give, uniformly,
+\begin{equation}\label{eq:tail}
+ |Z(x)-Z_h(x)|\le K2^{-h/2},\qquad Z=\lim_hZ_h,\qquad K=\sqrt{8/7}/(\sqrt2-1)<3 .
+\end{equation}
+Adjacent jumps of $Z_h$ are $O(2^{-h/2})$ because $F$ takes finitely many values. Linear interpolation on its grid therefore converges uniformly to $Z$, proving continuity. At a dyadic point $b/2^h$, all further zero digits give $Z(b/2^h)=\lambda^{-h}z(P(b))$. The normalized moduli on this dense grid are exactly the values $R(b)$, up to binary rescaling. This proves the maximum formula. At $x=2$ the value is $R(1)<R(5)$.
+
+\section{Two finite certificates}\label{sec:cert}
+All finite assertions in this section can be checked with \href{https://github.com/frankhufh-byte/math/blob/main/verify_binary_three.py}{\texttt{verify\_binary\_three.py}} using standard Python 3.10 or later. The tests use integers or rational arithmetic, including the bounds for $\alpha$.
+
+\paragraph{Global enclosure.}
+A cylinder with integer prefix $b$ has normalized modulus at most $R(b)+3/\sqrt b$, by \eqref{eq:tail} and the lower bound on its left endpoint. If $P(b)=(u,v,w)$, set $N(b)=7(u+w)^2+(u+w+4v)^2$. Then $R(b)^2=N(b)/(28b)$. Maintain the largest sampled $N_0/(28b_0)$. Discard the whole cylinder if
+\[
+ T=bN_0-b_0(N(b)+252)>0,\qquad T^2>1008N(b)b_0^2 .
+\]
+These comparisons square the strict upper-bound test. A discarded cylinder cannot contain a maximizer, and the sampled lower bound never decreases. At depth 115 (including the leading digit), the verifier bounds all remaining cylinders and obtains
+\[
+ 1.136562539928320975<C_*<1.136562539928320994.
+\]
+At depth 3,000 it retains 28 prefixes, with 2,992 common initial digits. For $\beta=0.97245$ the first 2,992 digits equal $m_n$. This is checked by enclosing $\alpha$ between $0.3849732719$ and $0.3849732720$ and testing the two floor inequalities at each prefix sum. The common digits differ from the repetition of \bits{1010010100100} for the first time at position 78 (counting the leading digit as position one).
+
+\paragraph{A uniform interior estimate.}
+Suppose the first forbidden block (\bits{11} or \bits{000}) ends at index $h+6$. Take the parent whose last digit is $d_h$. Before the violation, up to a common sign the parent state is $A=(1,-1,-1)$ when $d_h=0$, or $B=(-1,1,-1)$ when $d_h=1$. Indeed $T_0A=A$, $T_1A=B$ and $T_0B=-A$. Scale the parent image by $\lambda^{h+16}$ and translate its left endpoint to the origin. Its depth-16 grid is then a polygonal walk with increments $z(f)$, where $f$ ranges in order over the $2^{16}$ successors of the parent state. This follows by splitting each parent interval into its two children. A global change of sign reflects the walk through the origin.
+
+Use integer coordinates $(U,V)$ for the complex number $U+iV/\sqrt7$. Let $H$ be the convex hull of every sixteenth grid point, including the two endpoints. The table lists all possibly offending words $d_h\cdots d_{h+6}$. In each row every left endpoint of every depth-16 cell starting with one of the indicated six appended digits has at least the stated clearance from the boundary of $H$.
+\begin{center}
+\begin{tabular}{@{}clcc@{}}\toprule
+Parent & Seven digits & Vertices of $H$ & Minimum clearance\\\midrule
+$A$ & \bits{0010011}, \bits{0101000}, \bits{0101011} & 22 & $47/8$\\
+$B$ & \bits{1001000}, \bits{1001011}, \bits{1010011} & 22 & $47/8$\\\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, the verifier expands states from left to right, cumulates their increments and forms $H$ by the monotone chain algorithm. For each oriented hull edge $v\to v+(p,q)$ and tested point $y$, the signed Euclidean distance to the supporting line in the complex plane is
+\[
+ \frac{\det((p,q),y-v)}{\sqrt{7p^2+q^2}}.
+\]
+It checks positivity and compares squares across $3\cdot2^{10}$ points per row. Any further infinite tail changes a grid value by less than 3 in these units by \eqref{eq:tail}. Hence the open disk of radius one about the image of any offending point lies in $H$.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}(1)]
+The common prefix has neither forbidden block, so a first violation would have $h>16$. Use the disk estimate in the direction of $Z(x_*)$, where $x_*$ maximizes the normalized modulus. Some hull vertex corresponds to a dyadic point $y$ in the same parent and increases the projection onto that direction by at least $2^{-(h+16)/2}$. But $|y-x_*|\le2^{-h}$ and $C_*<2$, so
+\[
+ C_*|\sqrt y-\sqrt{x_*}|\le(C_*/2)2^{-h}<2^{-(h+16)/2}.
+\]
+This yields $|Z(y)|> C_*\sqrt y$, a contradiction. Dyadic mantissas use their expansion ending in zeros and are excluded by the same argument.
+\end{proof}
+
+\section{The signs chosen by an extremal point}\label{sec:sign}
+Fix an extremal $x_*$. Set $\rho=1/\lambda=2^{-1/2}e^{i\theta}$, $a_0=z(A)=-2i/\sqrt7$, and $s_{-1}=1$, $s_n=(-1)^{d_0+\cdots+d_n}$. Then $d_n=(1-s_{n-1}s_n)/2$ and $x=\sum_{n\ge0}2^{-n}d_n$. Whenever a digit is one in an expansion without \bits{11}, the state immediately before this digit is $s_{n-1}A$. This includes the leading digit, which starts at $F(0)=A$. The state assertion follows from the three transitions in Section~\ref{sec:cert}, with a single one followed by zero changing the sign of $A$. Summation by parts now gives
+\begin{equation}\label{eq:series}
+ Z(x)=a_0\sum_{n\ge0}d_ns_{n-1}\rho^n
+ =a_0/2+H_0\sum_{n\ge0}s_n\rho^n,\qquad
+ H_0=-a_0(1-\rho)/2=(1+3i/\sqrt7)/4 .
+\end{equation}
+In particular $|H_0|=1/\sqrt7$. For arbitrary signs write $\widetilde Z(s)$ for the last series in \eqref{eq:series} and $x(s)$ for the corresponding sum of binary digits. We use this extension to justify changing one sign independently.
+
+Put $e=Z(x_*)/|Z(x_*)|$ and $\kappa=C_*/(2\sqrt{x_*})<1$. For every $y\in[1,2]$,
+\[
+ \pr{e}{Z(y)}\le C_*\sqrt y\le C_*\sqrt{x_*}+\kappa(y-x_*).
+\]
+Thus $x_*$ maximizes the linear functional $\pr{e}{Z(y)}-\kappa y$. Fix its signs through $k=19$ and maximize
+\[
+ L(s)=\pr{e}{\widetilde Z(s)}-\kappa x(s)
+\]
+over all sign tails. A maximum exists by compactness and uniform convergence. At any such maximum a flip of $s_n$, $n>k$, changes only digits $n,n+1$, at cost at most $(3/2)\kappa 2^{-n}$ in the second term. Write $g_n=\cos(n\theta+\gamma)$ with $\gamma=\arg(\overline e H_0)$. If $s_n$ is opposite to the sign of $g_n$, the flip gains $2|H_0|2^{-n/2}|g_n|$ in the first term. Consequently
+\begin{equation}\label{eq:weak}
+ s_n=\sgn(g_n)\quad\text{whenever}\quad |g_n|>2\,2^{-n/2},\qquad n>k ,
+\end{equation}
+since $3\sqrt7/4<2$.
+
+\paragraph{Why the sign extension is exact at a maximum.}
+First, the fixed sign at $k$ also has the correct orientation. The first twenty digits are \bits{10100101001001010010}, giving $d_k=0$, $s_k=1$. With $Z_k=Z_k(x_*)$ as defined in Section~\ref{sec:curve}, direct substitution into the finite digit sum gives
+\[
+ 2^k s_k\re(\overline{Z_k}H_0\rho^k)=2120/7 .
+\]
+Replacing $Z_k$ with $Z(x_*)$ changes the left side by at most $3/\sqrt7$, by \eqref{eq:tail}. Thus $s_kg_k>0$.
+
+Set $\eta=1/10$. At every index $n\ge k$ a sign with $|g_n|>\eta$ is forced, and $s_ng_n\ge-\eta$. No three successive such signs can alternate. To see this, suppose the middle sign is positive and write $t=n\theta+\gamma$, $v=\cos t\ge-\eta$. The larger neighboring cosine is
+\[
+ v\cos\theta+\sqrt{1-v^2}\sin\theta>\eta.
+\]
+Indeed this concave function on $[-\eta,1]$ exceeds $\eta$ at both endpoints. One neighbor therefore has positive sign. Shifting $t$ by $\pi$ proves the assertion for a negative middle sign. Since $d_k=0$, the fixed prefix and free signs together contain no two consecutive switches. Their digits contain no \bits{11}, so \eqref{eq:series} agrees with the true $Z$ there. Every maximum of the extended functional is therefore feasible for the original linear problem. Conversely $x_*$ is an admissible point of the extended problem and attains its maximum. This proves \eqref{eq:weak} for the actual signs of \emph{every} extremal mantissa.
+
+\paragraph{How often signs can disagree.}
+Choose the reference signs $r_n=(-1)^{\lfloor n\alpha+\gamma/\pi+1/2\rfloor}$; this fixes a convention at a zero of the cosine. The switches of $r_n$ are exactly a mechanical word with intercept $\beta=\gamma/\pi+1/2-\alpha$ modulo one. Outside
+\[
+ E=\{n>k:\ |g_n|\le2\,2^{-n/2}\}
+\]
+we have $s_n=r_n$ for $n>k$. To count $E$, write $\lambda^m=(a_m+b_m i\sqrt7)/2$ with integers $a_m,b_m$. This follows from $\lambda^2=\lambda-2$ by induction. The irrationality of $\theta/\pi$ gives $b_m\ne0$ and hence
+\[
+ |\sin(m\theta)|\ge (\sqrt7/2)2^{-m/2}\qquad(m\ge1).
+\]
+If $j>i$ both belong to $E$, the sine subtraction formula gives
+\[
+ (\sqrt7/2)2^{-(j-i)/2}\le |\sin((j-i)\theta)|\le |g_i|+|g_j|\le4\,2^{-i/2}.
+\]
+In particular $j\ge 2i-4$. Only $O(\log(2N))$ such indices can occur up to $N$, and each affects at most two digits. This proves the Hamming-distance assertion.
+
+There is a stronger cancellation for the number of ones. At every $n\in E$ the two neighboring reference signs are opposite, since
+$g_{n-1}g_{n+1}=g_n^2-\sin^2\theta<0$. Consequently changing $r_n$ exchanges \bits{01} and \bits{10} at digit positions $n,n+1$. These pairs are disjoint by the separation estimate. Complete pairs preserve the count of ones, and a prefix can cut at most one pair at its right endpoint. The fixed initial segment contributes a bounded amount. The number of ones in the mechanical word telescopes to $N\alpha+O(1)$, proving the same estimate for $x_*$. An eventually periodic binary expansion has rational digit frequency; $\alpha$ is irrational. This completes the proof of Theorem~\ref{th:main}.
+
+\section{What the rotation formula leaves open}
+The proof gives an exact slope and confines all sufficiently late disagreements to isolated adjacent transpositions. It leaves open whether any transposition actually occurs for the phase of an extremal point. A sufficient tail criterion is
+$|\cos(n\theta+\gamma)|>2\,2^{-n/2}$ for every sufficiently large $n$.
+The separation estimate alone allows infinitely many exceptions. In particular the finite intercept $0.97245$ is not identified as the infinite intercept. Uniqueness of the maximizer and a closed form for $C_*$ remain open here.
+
+\paragraph{Reproducibility.}
+The companion script checks the original vector recurrence against direct digit counts, the global bounds, both convex-hull rows, the twenty-digit phase check and the 2,992-digit comparison. Run \texttt{python3 verify\_binary\_three.py} without optimization. This working paper was developed with ChatGPT assistance.
+
+\begin{thebibliography}{9}
+\bibitem{schmid} J. Schmid, \emph{The joint distribution of the binary digits of integer multiples}, Acta Arithmetica \textbf{43} (1984), 391--415. \href{https://doi.org/10.4064/aa-43-4-391-415}{doi:10.4064/aa-43-4-391-415}.
+\bibitem{hk} C. Heuberger and D. Krenn, \emph{Asymptotic analysis of regular sequences}, Algorithmica \textbf{82} (2020), 429--508. \href{https://doi.org/10.1007/s00453-019-00631-3}{doi:10.1007/s00453-019-00631-3}.
+\bibitem{lothaire} M. Lothaire, \emph{Algebraic Combinatorics on Words}, Cambridge University Press, 2002, Chapter~2, Sturmian Words.
+\end{thebibliography}
+\end{document}
